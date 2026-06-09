@@ -1,0 +1,40 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const benefits = [
+  'Anxiety-free dental experience',
+  'Multiple sedation options available',
+  'Safe and monitored throughout',
+  'Ideal for dental phobia or anxiety',
+  'Complete more treatment in fewer visits',
+  'Comfortable for patients with sensitive gag reflex',
+];
+
+const content = `
+<h2>Sedation Dentistry</h2>
+<p>We understand that visiting the dentist can be stressful for some patients. At Lauren Becker DDS, PC, we offer sedation options to help you feel relaxed and comfortable during your dental treatment.</p>
+
+<h2>Sedation Options</h2>
+
+<h3>Nitrous Oxide (Laughing Gas)</h3>
+<p>A safe, mild sedative inhaled through a small mask placed over your nose. You'll feel relaxed and comfortable while remaining fully conscious. The effects wear off quickly after the mask is removed.</p>
+
+<h3>Oral Sedation</h3>
+<p>A prescription medication taken before your appointment to help you feel deeply relaxed. While you'll remain conscious, you may feel drowsy and have little memory of the procedure.</p>
+
+<h2>Who Benefits from Sedation Dentistry?</h2>
+<p>Sedation dentistry may be right for you if you experience dental anxiety or fear, have a sensitive gag reflex, need extensive dental work, have difficulty getting numb with local anaesthesia, or have had traumatic dental experiences in the past.</p>
+
+<h2>A Comfortable Experience</h2>
+<p>Our entire team is committed to your comfort. From our welcoming office atmosphere to our gentle approach, we go the extra mile to make every visit a positive experience.</p>
+`;
+---
+
+<ServicePage
+  title="Sedation Dentistry — Lauren Becker DDS, PC | New York Dentist"
+  description="Sedation dentistry in New York, NY. Anxiety-free dental care with nitrous oxide and oral sedation options at Lauren Becker DDS, PC"
+  heroHeading="Sedation Dentistry"
+  heroSubheading="Comfortable, anxiety-free dental care"
+  content={content}
+  benefits={benefits}
+/>

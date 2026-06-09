@@ -1,0 +1,315 @@
+.TPqm {
+color: #ff0000;
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+}
+
+.quickmenu ul{
+margin: 0;
+margin-top:10px;
+padding: 0;
+list-style-type: none;
+text-align:left;
+}
+
+/*Top level list items*/
+.quickmenu ul li{
+position: relative;
+display: block;
+float: left;
+clear:both;
+padding-bottom:2px;
+/* background-image:url(images/cs-menu-background.jpg);
+background-repeat:repeat-x;
+background-position:top; */
+}
+
+/*Top level menu link items style*/
+.quickmenu ul li a{
+display: block;
+/*width: 250px; Width of top level menu link items*/
+padding: 0px 0px;
+text-decoration: none;
+color: #666666;
+font-family:Arial, Helvetica, sans-serif;
+font-size:14px;
+font-weight:normal;
+/*background-image:url(images/cs-menu-background.jpg);*/
+}
+	
+/*Sub level menu*/
+.quickmenu ul li ul{
+left: 0;
+top: 0;
+position: absolute;
+display: block;
+visibility: hidden;
+z-index: 100;
+margin-top:-2px;
+border-left:solid 1px #999999;
+border-right:solid 2px #999999;
+border-top:solid 1px #999999;
+border-bottom:solid 2px #999999;
+  padding:0px 0px 0px 0px;
+  padding-top:2px;
+  padding-bottom:2px;
+  background-color:#eeeeee;
+  /* background-image:url(images/cs-submenu-background.gif);
+  background-repeat:repeat-x; */
+}
+
+/*Sub level menu list items*/
+.quickmenu ul li ul li{
+display: block;
+float: left; /* none */
+clear:both;
+padding-bottom:0px;
+white-space:nowrap;
+margin-top:0px; margin-bottom:0px;
+background-color:#eeeeee;
+/* background-image:url(images/cs-submenu-background.gif); 
+background-repeat:repeat-x; */
+}
+
+
+/* Sub level menu links style */
+.quickmenu ul li ul li a{
+/*width: 120px; width of sub menu levels*/
+font-weight: normal;
+padding: 2px 2px 2px 2px;
+/*background: url(images/cs-popup-menu-item.gif) center center repeat-x;*/
+background-color:#eeeeee;
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+font-weight:bold;
+/*text-transform:lowercase;*/
+/* text-transform:capitalize; */
+display:block;
+float:left;
+clear:both;
+/* background-image:url(images/cs-submenu-background.gif);
+background-repeat:repeat; */
+}
+
+.quickmenu ul li:hover
+{
+   background-color:#eeeeee; 
+}
+
+.quickmenu ul li ul li
+{
+  /*border-right:solid 2px #999999;
+border-left:solid 1px #999999;*/
+padding-left:10px;
+padding-right:10px;
+/*text-transform:lower;*/
+white-space:nowrap;
+background-color:#eeeeee;
+}
+
+
+.quickmenu ul li a:hover{
+color: #ffffff;
+}
+
+.quickmenu ul li ul li a:hover{
+/*background: url(images/cs-popup-menu-item-hover.gif) center center repeat-x;*/
+/*background-color:#D4EE9C;*/
+color:#000000;
+font-weight: bold;
+}
+
+
+.quickmenu .arrowdiv{
+position: absolute;
+right: 0;
+}
+
+.quickmenu ul li ul li a.submenu
+{
+  font-size:11px;
+  padding-left:20px;
+  padding-top:1px;
+  padding-bottom:1px;
+  font-weight:normal;
+}
+
+.intext
+{
+  font-size: 10px;
+  color:#aaaaaa; 
+}
+
+.quickmenu ul li ul li a:hover .intext{
+color:#000000;
+font-weight: normal;
+}
+
+* html p#iepara{ /*For a paragraph (if any) that immediately follows menu, add 1em top spacing between the two in IE*/
+padding-top: 1em;
+}
+	
+/* Holly Hack for IE \*/
+* html .quickmenu ul li { float: left; height: 1%; }
+* html .quickmenu ul li a { height: 1%; }
+/* End */
+
+
+
+.popmenu ul{
+margin: 0;
+padding: 0;
+list-style-type: none;
+text-align:left;
+}
+
+/*Top level list items*/
+.popmenu ul li{
+position: relative;
+display: block;
+float: left;
+clear:both;
+/*padding-bottom:2px;*/
+/* background-image:url(images/cs-menu-background.jpg);
+background-repeat:repeat-x;
+background-position:top; */
+}
+
+/*Top level menu link items style*/
+.popmenu ul li a{
+display: block;
+/*width: 250px; Width of top level menu link items*/
+padding: 0px 0px;
+text-decoration: none;
+/*color: #666666;
+font-family:Arial, Helvetica, sans-serif;
+font-size:14px;
+font-weight:normal; */
+/*background-image:url(images/cs-menu-background.jpg);*/
+}
+	
+/*Sub level menu*/
+.popmenu ul li ul{
+left: 0;
+top: 0;
+position: absolute;
+display: block;
+visibility: hidden;
+z-index: 100;
+margin-top:-2px;
+border-left:solid 1px #999999;
+border-right:solid 2px #999999;
+border-top:solid 1px #999999;
+border-bottom:solid 2px #999999;
+  padding:0px 0px 0px 0px;
+  padding-top:2px;
+  padding-bottom:2px;
+  background-color:#ccc;
+  /* background-image:url(images/cs-submenu-background.gif);
+  background-repeat:repeat-x; */
+}
+
+/*Sub level menu list items*/
+.popmenu ul li ul li{
+display: block;
+float: left; /* none */
+clear:both;
+padding-bottom:0px;
+white-space:nowrap;
+margin-top:0px; margin-bottom:0px;
+/*background-color:#eeeeee;*/
+/* background-image:url(images/cs-submenu-background.gif); 
+background-repeat:repeat-x; */
+}
+
+
+/* Sub level menu links style */
+.popmenu ul li ul li a{
+/*width: 120px; width of sub menu levels*/
+/*font-weight: normal;*/
+/*padding: 2px 2px 2px 2px;*/
+/*background: url(images/cs-popup-menu-item.gif) center center repeat-x;*/
+/*background-color:#eeeeee;
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+font-weight:bold;*/
+/*text-transform:lowercase;*/
+/* text-transform:capitalize; */
+display:block;
+float:left;
+clear:both;
+/* background-image:url(images/cs-submenu-background.gif);
+background-repeat:repeat; */
+}
+
+.popmenu ul li:hover
+{
+   /*background-color:#eeeeee; */
+}
+
+.popmenu ul li ul li
+{
+  /*border-right:solid 2px #999999;
+border-left:solid 1px #999999;*/
+padding-left:10px;
+padding-right:10px;
+/*text-transform:lower;*/
+white-space:nowrap;
+/*background-color:#eeeeee;*/
+}
+
+
+.popmenu ul li a:hover{
+/*color: #ffffff;*/
+}
+
+.popmenu ul li ul li a:hover{
+/*background: url(images/cs-popup-menu-item-hover.gif) center center repeat-x;*/
+/*background-color:#D4EE9C;*/
+/*color:#000000;
+font-weight: bold;*/
+}
+
+
+.popmenu .arrowdiv{
+position: absolute;
+right: 0;
+}
+
+.popmenu ul li ul li a.submenu
+{
+  /*font-size:11px;*/
+  padding-left:20px;
+  /*padding-top:1px;
+  padding-bottom:1px;
+  font-weight:normal; */
+}
+
+.popmenusep 
+{
+  width:121px;
+  height:6px;
+  border-top: solid 1px #999999;
+  margin-left: 1px;
+  margin-top:6px;
+}
+
+.intext
+{
+  font-size: 10px;
+  color:#aaaaaa; 
+}
+
+.popmenu ul li ul li a:hover .intext{
+color:#000000;
+font-weight: normal;
+}
+
+* html p#iepara{ /*For a paragraph (if any) that immediately follows menu, add 1em top spacing between the two in IE*/
+padding-top: 1em;
+}
+	
+/* Holly Hack for IE \*/
+* html .popmenu ul li { float: left; height: 1%; }
+* html .popmenu ul li a { height: 1%; }
+/* End */

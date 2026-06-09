@@ -1,0 +1,40 @@
+---
+import TestimonialCard from './TestimonialCard.astro';
+import type { MarketlyTestimonial } from '../lib/sanity';
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+  reviews?: MarketlyTestimonial[];
+}
+
+const {
+  heading = 'What Our Patients Say',
+  subheading = 'Real experiences from our dental family',
+  reviews = [
+    { name: 'Andrea S.', quote: 'The team is communicative, proactive and gentle. I would highly recommend them for anyone in the area.', rating: 5 },
+    { name: 'Gemma L.', quote: 'The staff are amazing from the front of the house to the back. Everyone is friendly and considerate.', rating: 5 },
+    { name: 'Sabine W.', quote: 'Not many people can say they like their dentist, but I can. Love this office.', rating: 5 },
+  ],
+} = Astro.props;
+---
+
+<section class="section-padding bg-slate-50" id="testimonials">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <p class="text-primary-500 font-semibold text-sm uppercase tracking-wider mb-3">Testimonials</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">{heading}</h2>
+      <p class="text-slate-600 max-w-2xl mx-auto">{subheading}</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {reviews.map((review) => (
+        <TestimonialCard name={review.name} quote={review.quote} rating={review.rating || 5} />
+      ))}
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="/reviews/" class="btn-primary">Read All Reviews</a>
+    </div>
+  </div>
+</section>

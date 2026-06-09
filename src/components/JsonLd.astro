@@ -1,0 +1,60 @@
+---
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': ['Dentist', 'LocalBusiness', 'MedicalBusiness'],
+  name: 'Lauren Becker DDS, PC',
+  description: 'Quality dental care in New York, NY. Offering restorative, preventive, and cosmetic dentistry in a relaxed, comfortable environment.',
+  url: 'https://doctorlaurenbecker.com',
+  telephone: '+1-(929) 284-3944',
+  faxNumber: '+1-650-592-1220',
+  email: 'Office@DoctorLaurenBecker.com',
+  image: 'https://doctorlaurenbecker.com/images/reception.webp',
+  logo: 'https://doctorlaurenbecker.com/images/logo.svg',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '15 West 26th Street, Suite 10R',
+    addressLocality: 'New York',
+    addressRegion: 'NY',
+    postalCode: '10010',
+    addressCountry: 'US',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 40.7448,
+    longitude: -73.9900,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      opens: '08:00',
+      closes: '17:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Friday',
+      opens: '07:00',
+      closes: '16:00',
+    },
+  ],
+  sameAs: [
+    'https://www.facebook.com/profile.php?id=100079781587357',
+    'https://www.yelp.com/biz/lauren-becker-dds-san-carlos',
+    'https://www.healthgrades.com/dentist/dr-lauren-becker-24cjw',
+  ],
+  priceRange: '$$',
+  paymentAccepted: 'Cash, Credit Card, Insurance',
+  medicalSpecialty: 'Dentistry',
+  availableService: [
+    { '@type': 'MedicalProcedure', name: 'Dental Implants' },
+    { '@type': 'MedicalProcedure', name: 'Invisalign' },
+    { '@type': 'MedicalProcedure', name: 'Cosmetic Dentistry' },
+    { '@type': 'MedicalProcedure', name: 'Preventive Dentistry' },
+    { '@type': 'MedicalProcedure', name: 'Restorative Dentistry' },
+    { '@type': 'MedicalProcedure', name: 'Sedation Dentistry' },
+    { '@type': 'MedicalProcedure', name: 'Botox for TMJ' },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

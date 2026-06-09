@@ -1,0 +1,41 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const benefits = [
+  'Reduces jaw tension and chronic pain',
+  'Decreases teeth grinding (bruxism)',
+  'Relieves headaches from jaw clenching',
+  'Improves jaw mobility and function',
+  'Quick 15-20 minute treatment',
+  'Results last 3-4 months',
+];
+
+const content = `
+<h2>Botox for TMJ Treatment</h2>
+<p>Temporomandibular joint (TMJ) disorders can cause significant jaw pain, headaches, and difficulty chewing. At Lauren Becker DDS, PC, we offer therapeutic Botox injections as an effective treatment for TMJ dysfunction and related symptoms.</p>
+
+<h2>How Botox Helps TMJ</h2>
+<p>Botox (botulinum toxin) works by temporarily relaxing the overactive jaw muscles that contribute to TMJ pain and dysfunction. When injected into the targeted muscles, Botox can reduce jaw tension and pain, decrease teeth grinding, relieve headaches, and improve jaw mobility.</p>
+
+<h2>The Treatment Process</h2>
+<ol>
+<li><strong>Evaluation</strong> — Dr. Hsu will assess your jaw function, symptoms, and determine if Botox is appropriate.</li>
+<li><strong>Treatment</strong> — Small amounts of Botox are injected into the jaw muscles. The procedure takes about 15–20 minutes.</li>
+<li><strong>Results</strong> — Most patients notice improvement within a few days, with full results in 1–2 weeks.</li>
+<li><strong>Maintenance</strong> — Results typically last 3–4 months, with follow-up treatments as needed.</li>
+</ol>
+
+<h2>Is Botox for TMJ Right for You?</h2>
+<p>You may benefit from Botox treatment if you experience chronic jaw pain or soreness, frequent headaches or migraines, teeth grinding or clenching, jaw clicking or locking, or difficulty opening your mouth fully.</p>
+<p>Schedule a consultation with Dr. Hsu to discuss whether Botox treatment could help relieve your TMJ symptoms.</p>
+`;
+---
+
+<ServicePage
+  title="Botox for TMJ — Lauren Becker DDS, PC | New York Dentist"
+  description="Botox treatment for TMJ and jaw pain in New York, NY. Dr. Lauren Becker provides therapeutic Botox injections for jaw tension, teeth grinding, and headaches."
+  heroHeading="Botox for TMJ"
+  heroSubheading="Relief from jaw pain and TMJ dysfunction"
+  content={content}
+  benefits={benefits}
+/>

@@ -1,0 +1,165 @@
+/* 
+ //============================================================================================
+ //Copyright (c) 2008-2026 <a href='https://weomedia.com' class='TPcopyright' target='_blank'>WEO Media - Dental Marketing</a> (Touchpoint Communications LLC). All rights reserved.
+ //   UNAUTHORIZED USE IS STRICTLY PROHIBITED                                                       
+ //   FOR QUESTIONS AND APPROPRIATE LICENSING PLEASE CONTACT:                              
+ //   info@weomedia.com | www.weomedia.com                                                         
+ //                                                                                                 
+ //   Some portions of the CSS code (modified and unmodified) have been included from public,       
+ //   or open source, sources. Included individual images, videos, documents,                       
+ //   scripts, embedded code, and referenced code files may have additional copyright               
+ //   holders and additional restrictions on licensing.                                             
+ //                                                                                                 
+ //	  ***** LIMITATION OF LIABILITY *****                                                           
+ //   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,         
+ //   INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR      
+ //   PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE            
+ //   LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,           
+ //   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE         
+ //   OR OTHER DEALINGS IN THE SOFTWARE.                                                            
+ //   ***********************************                                                           
+ //============================================================================================     
+ */
+
+
+/* CSS:[C] 4-1324-4433-20260122124657 *//* CSS TOP */
+/* MAIN: 4433 */
+a[href^=tel] {
+ color: inherit;
+}
+.TPbw{width:100%}
+.tpCN{display:none;}
+.TPRelatedTerms{margin:30px auto 10px auto;width:600px;}
+.VertAlign{position: relative;top: 50%;transform: translateY(-50%);}
+.TPvertCenter{position: relative;top: 50%;transform: translateY(-50%);}
+.TPverifyImg{vertical-align:top;}
+.TPartListContainer{position:relative;width:100%;height:100%}
+.TPartListBox{position:absolute;top:0;left:0;width:100%;height:100%}
+.TPartListBoxShow{position:relative;opacity:1.0;transition: opacity 2s;z-index:1000 !important}
+.TPartListBoxHide{position:absolute;opacity:0.0;transition: opacity 2s;}
+.TPmb0{}
+.TPcontactCol{text-align:center;padding:10px;}
+.TPcopyrightCol{text-align:center;padding:10px;}
+.TPmobiLink{color:#aaa}
+a.TPmobiLink:link{color:#aaa;text-decoration:none;}
+a.TPmobiLink:visited{color:#aaa;text-decoration:none;}
+a.TPmobiLink:hover{color:#555;text-decoration:underline;}
+.TPbcBand{background-color:[C11];}
+.TPbcNavItem a{color:[C12];}
+.TPbcNavSep{color:[C12];}
+
+/* P style */
+P {font-family:"Poppins", Arial, Helvetica, sans-serif;font-size: 20px; font-weight: 300; color: #000000; line-height:1.4;} 
+P a:link {color: #000000; text-decoration: underline;} 
+P a:visited {color: #000000; text-decoration: underline;} 
+P a:hover {color: #000000; text-decoration: none;} 
+
+A {}
+A:link {}
+A:hover { text-decoration: none;}
+A:visited {}
+.TPtitle {font-family:"Poppins", Arial, Helvetica, sans-serif; font-size: 44px; font-weight: 400; color: #59BF8C; text-transform:uppercase;line-height:1.1;} 
+
+.TPsubtitle {font-family:"Poppins", Arial, Helvetica, sans-serif;font-size: 22px; font-weight: 700; color: #000000; line-height:1.4;padding:0;margin:0; display:inline;} 
+
+.TParticle {font-family:"Poppins", Arial, Helvetica, sans-serif;font-size: 20px; font-weight: 300; color: #000000; line-height:1.4;} 
+a.TParticle:link {color: #000000; text-decoration: underline;} 
+a.TParticle:visited {color: #000000; text-decoration: underline;} 
+a.TParticle:hover {color: #000000; text-decoration: none;} 
+
+.TPblogPostLine{padding-bottom:12px;font-size:80%;}
+.TPblogReadMoreLine{padding-top:12px;font-size:80%;text-decoration:underline;}
+.TPblogReadMoreLine:hover{text-decoration:none;color:blue;}
+.TPblogIntroBox{transition:background-color 1s;cursor:pointer;padding:4px;}
+.TPblogIntroBox:hover{background-color:#cccccc;}
+.TPBandCol {margin-left:auto;margin-right:auto;} 
+.TPstyle1 {font-family:"Poppins", Arial, Helvetica, sans-serif;font-size: 20px; font-weight: 300; color: #fff; line-height:1.4;} 
+.TPstyle2 {font-family:"Poppins", Arial, Helvetica, sans-serif;font-size: 30px; font-weight: 300; color: #155C5D; line-height:1.4; text-transform:uppercase; display:inline-block;} 
+.TPstyle3 {font-family:"Poppins", Arial, Helvetica, sans-serif;font-size: 20px; font-weight: 300; color: #155C5D; line-height:1.4;} 
+.TPstyle4 {font-family:"Poppins", Arial, Helvetica, sans-serif;font-size: 25px; font-weight: 700; color: #155C5D; line-height:1.4;} 
+.TPDnav{}
+A.TPDnav:link {text-decoration: none;}
+A.TPDnav:hover {text-decoration: underline;}
+A.TPDnav:visited {text-decoration: none;}
+.TPmenuBox li a { white-space: normal; }
+/* from 4433 */
+/*************************ANIBANNER - SLIDE  *************************/
+.TPslide{
+background-image:url(/tpn/c/C1324/img/SLD-family.jpg);
+background-repeat:no-repeat;
+background-size: cover;
+background-position: bottom center;
+/*background-attachment:fixed;*/
+height:700px;
+}
+.TPLgoBackground {
+background: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.0));
+padding:2%;
+}
+.TPlogoTop {
+width:30%;
+}
+
+/*************************ART 1- ABOUT DOC *************************/
+.TPart1Band{
+padding:5% 0;
+background-color:#155C5D;
+}
+
+.TPdocPic {
+border: solid 3px #fff;
+width:90%;
+margin-bottom: 5%;
+}
+
+/*************************ART 2 - SERVICES  *************************/
+.TPart2Band{
+padding:5% 0;
+background-color:#fff;
+}
+
+.TPservicesIcn {
+width:90%;
+}
+
+.TPbtmPad {
+padding-bottom:4%;
+}
+
+/*************************ART 3 - CONTACT *************************/
+.TPart3Band{
+padding:5% 0;
+background-color:#E1F9F8;
+}
+
+.TPlogoBtm {
+width:30%;
+}
+
+/*************************991PX*************************/
+@media screen and (max-width: 991px) {
+.TPservicesIcn {
+width:30%;
+}
+}
+
+
+/*************************ALWAYS ADD*************************/
+.TPRelatedTerms {
+width:auto;
+}
+.TPbw.TPBandCol.TPaniBanner {
+padding:0px;
+}
+@media print {
+ a[href]:after {
+   content: none !important;
+ }
+}
+
+
+
+
+
+
+/* Copyright (c) 2008-2026 <a href='https://weomedia.com' class='TPcopyright' target='_blank'>WEO Media - Dental Marketing</a> (Touchpoint Communications LLC). All Rights Reserved.  Duplication or unauthorized usage prohibited. [3/c1324 - 4/24/2026 2:27:04 AM] */

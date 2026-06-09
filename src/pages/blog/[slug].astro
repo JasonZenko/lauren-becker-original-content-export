@@ -1,0 +1,30 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getBlogPost, getBlogPosts, getMarketlySite, laurenFallback, renderPortableText } from '../../lib/sanity';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts('lauren-becker');
+  return posts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+const cmsSite = await getMarketlySite('lauren-becker');
+const site = { ...laurenFallback, ...(cmsSite || {}) };
+const post = slug ? await getBlogPost('lauren-becker', slug) : null;
+
+if (!post) {
+  return Astro.redirect('/blog/');
+}
+
+const bodyHtml = renderPortableText(post.body);
+---
+
+<Page title={`${post.title} | ${site.practiceName}`} description={post.excerpt || `Article from ${site.practiceName}.`} site={site}>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <a href="/blog/" class="inline-flex items-center text-sm font-medium text-primary-600 hover:text-primary-700 mb-8">← Back to blog</a>
+    {post.publishedAt && <p class="text-sm text-slate-500 mb-3">{new Date(post.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>}
+    <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 mb-5">{post.title}</h1>
+    {post.excerpt && <p class="text-xl text-slate-600 mb-10">{post.excerpt}</p>}
+    <div class="prose prose-slate max-w-none prose-headings:text-slate-900 prose-a:text-primary-600 prose-strong:text-slate-900" set:html={bodyHtml} />
+  </article>
+</Page>

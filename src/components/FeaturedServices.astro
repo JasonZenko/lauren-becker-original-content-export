@@ -1,0 +1,32 @@
+---
+import type { MarketlyLink } from '../lib/sanity';
+
+interface Props { services?: MarketlyLink[]; }
+
+const { services = [
+  { label: 'Botox for TMJ', href: '/services/botox-tmj/' },
+  { label: 'Sedation Dentistry', href: '/services/sedation-dentistry/' },
+  { label: 'Dental Implants', href: '/services/dental-implants/' },
+  { label: 'Invisalign Clear Aligners', href: '/services/invisalign/' },
+] } = Astro.props;
+
+const colours = [
+  'bg-[#b8965a] hover:bg-[#a6854e]',
+  'bg-[#6a9ab5] hover:bg-[#5d8aa3]',
+  'bg-[#7a8a8e] hover:bg-[#6b7a7e]',
+  'bg-[#3d4a52] hover:bg-[#333f46]',
+];
+---
+
+<section class="w-full">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+    {services.map((item, index) => (
+      <a
+        href={item.href}
+        class={`${colours[index % colours.length]} flex items-center justify-center py-6 px-4 text-white font-semibold text-center text-lg transition-colors duration-200`}
+      >
+        {item.label}
+      </a>
+    ))}
+  </div>
+</section>

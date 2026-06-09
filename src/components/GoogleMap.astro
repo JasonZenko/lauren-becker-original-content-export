@@ -1,0 +1,20 @@
+---
+interface Props {
+  height?: string;
+}
+
+const { height = '400' } = Astro.props;
+---
+
+<div class="w-full rounded-2xl overflow-hidden shadow-lg">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3163.3!2d40.7448,-73.9900!3d40.7448!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808f9e1e3a8b0c0d%3A0x1234567890!2s15+West+26th+Street+Suite+10R%2C+New+York%2C+NY+10010!5e0!3m2!1sen!2sus!4v1700000000000"
+    width="100%"
+    height={height}
+    style="border:0;"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Lauren Becker DDS, PC office location — 15 West 26th Street, Suite 10R, New York, NY 94070"
+  ></iframe>
+</div>

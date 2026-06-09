@@ -1,0 +1,61 @@
+---
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  subheading?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  secondaryCtaText?: string;
+  secondaryCtaLink?: string;
+  videoUrl?: string;
+}
+
+const {
+  eyebrow = 'Lauren Becker DDS, PC',
+  heading = 'Your Smile, Our Passion',
+  subheading = 'Dentist in New York, NY — Offering restorative, preventive, and cosmetic dental care in a relaxed, comfortable environment.',
+  ctaText = 'Book an Appointment',
+  ctaLink = 'https://doctorlaurenbecker.com/p/dentist-New-York-NY-Book-An-Appointment-p57243.asp',
+  secondaryCtaText = 'Call (929) 284-3944',
+  secondaryCtaLink = 'tel:(929) 284-3944',
+  videoUrl = 'https://player.vimeo.com/video/1015782942?autoplay=1&loop=1&autopause=0&background=1&muted=1',
+} = Astro.props;
+---
+
+<section class="relative h-[90vh] min-h-[600px] max-h-[900px] flex items-center overflow-hidden bg-navy-950">
+  <div class="absolute inset-0 bg-[url('/images/reception.webp')] bg-cover bg-center scale-105"></div>
+  {/* Keep the CMS video URL available in content, but default the public demo hero
+      to a stable practice image. The external Vimeo background can show a black
+      loader in screenshots/headless review, which makes the demo look broken. */}
+
+  <div class="absolute inset-0 bg-gradient-to-br from-navy-900/75 via-navy-800/55 to-primary-900/65"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-navy-900/40"></div>
+  <div class="absolute top-20 right-10 w-72 h-72 bg-primary-500/10 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-20 left-10 w-96 h-96 bg-primary-400/5 rounded-full blur-3xl"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="max-w-3xl">
+      {eyebrow && <p class="text-primary-400 font-medium text-sm sm:text-base tracking-wide uppercase mb-4 animate-fade-in">{eyebrow}</p>}
+      <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">{heading}</h1>
+      {subheading && <p class="text-lg sm:text-xl text-slate-300 max-w-xl mb-10 leading-relaxed">{subheading}</p>}
+      <div class="flex flex-col sm:flex-row gap-4">
+        {ctaText && ctaLink && (
+          <a href={ctaLink} target="_blank" rel="noopener" class="btn-primary text-base !px-8 !py-4 shadow-lg shadow-primary-500/25">
+            {ctaText}
+          </a>
+        )}
+        {secondaryCtaText && secondaryCtaLink && (
+          <a href={secondaryCtaLink} class="btn-outline text-base !px-8 !py-4">
+            {secondaryCtaText}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+    <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+      <div class="w-1 h-3 bg-white/60 rounded-full animate-bounce"></div>
+    </div>
+  </div>
+</section>

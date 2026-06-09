@@ -1,0 +1,12 @@
+name: Periodontal Plan
+price: "$997"
+period: "/year"
+featured: true
+features:
+  - "3 periodontal maintenance visits"
+  - "2 comprehensive exams"
+  - "1 emergency visit"
+  - "X-rays as needed"
+  - "3 fluoride treatments"
+  - "15% discount on restorative procedures"
+  - "$500 off Invisalign treatment"

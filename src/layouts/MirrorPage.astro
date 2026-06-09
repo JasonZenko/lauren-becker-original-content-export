@@ -1,0 +1,60 @@
+---
+const { title = '', headHtml = '', bodyHtml = '' } = Astro.props;
+
+const sanitizeHeadHtml = (html: string) =>
+  html
+    .replace(/^[\s\S]*?(?=<(?:meta|script|link|style|base|title)\b)/i, '')
+    // Remove WEO's comment labels before the generic label, otherwise
+    // "End Google Tag Manager" becomes a visible orphan "End" node.
+    .replace(/\s*End\s+Google Tag Manager\s*/gi, '')
+    .replace(/\s*Google Tag Manager\s*/gi, '')
+    .replace(/(<\/script>)\s*End(?=<)/gi, '$1')
+    .trim();
+
+const sanitizeBodyHtml = (html: string) =>
+  html
+    .replace(/\s*End\s+Google Tag Manager\s*\(noscript\)\s*/gi, '')
+    .replace(/\s*Google Tag Manager\s*\(noscript\)\s*/gi, '')
+    .replace(/(<\/noscript>)\s*End(?=<)/gi, '$1')
+    .trim();
+
+const cleanHeadHtml = sanitizeHeadHtml(headHtml);
+const cleanBodyHtml = sanitizeBodyHtml(bodyHtml);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {title && <title>{title}</title>}
+    <Fragment set:html={cleanHeadHtml} />
+  </head>
+  <body>
+    <style is:inline>
+      /* Exact mirror hardening: prevent Astro/Tailwind reset CSS from overriding
+         the original WEO heading typography on mirrored pages. */
+      html,body{background:#ffffff !important;color:#333333 !important;}
+      *,*:before,*:after{text-shadow:none !important;box-shadow:none !important;}
+      h1,.TPH1{padding:0;margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif !important;font-size:44px !important;line-height:1.15 !important;color:#000000 !important;font-weight:300 !important;letter-spacing:0 !important;}
+      h2,.TPH2{font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-size:32px !important;line-height:1.2 !important;color:#333333 !important;padding:0;margin:0;font-weight:400 !important;}
+      h3,.TPH3{font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-size:22px !important;line-height:1.2 !important;color:#444444 !important;font-weight:400 !important;}
+      h4,.TPH4{font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-size:18px !important;line-height:1.2 !important;color:#4d4d4d !important;font-weight:400 !important;}
+      .TPtitle{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif !important;font-size:44px !important;line-height:1.15 !important;color:#000000 !important;font-weight:300 !important;letter-spacing:0 !important;}
+      .TPsubtitle{font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-size:34px !important;line-height:1.2 !important;color:#ff40b4 !important;font-weight:400 !important;}
+      .TPsubtitle.TPtext-white{font-weight:500 !important;}
+      .TPbtn-primary,.TPbtn-req-appt-nav,.TPphone-top,.TPsocial1,.TPsocial2,.TPsocial4{box-shadow:none !important;}
+      .TPbtn-primary,.TPbtn-req-appt-nav{background:#ff40b4 !important;border-color:#ff40b4 !important;color:#ffffff !important;}
+      .TPsocial1,.TPsocial2,.TPsocial4{background:#00a8da !important;border-color:#00a8da !important;color:#ffffff !important;}
+      .TPnav,.TPstylePM,.TPaddress-text a{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif !important;color:#333333 !important;}
+      /* Keep hero positioned like original site below fixed nav stack. */
+      #FixedNavTop ~ .TPaniBannerBand{margin-top:95px !important;}
+      /* Mobile hero overlay fix: match original positioning */
+      @media (max-width: 768px) {
+        .TPwell-anibanner {position: absolute; bottom: -20px !important;}
+        .TPaniBanner {height: 600px !important; background-size: cover !important; background-position: center !important;}
+        h1,.TPtitle {font-size: 36px !important;}
+      }
+    </style>
+    <Fragment set:html={cleanBodyHtml} />
+  </body>
+</html>

@@ -1,0 +1,131 @@
+---
+import type { MarketlyLink } from '../lib/sanity';
+
+interface Props {
+  practiceName?: string;
+  phone?: string;
+  logoUrl?: string;
+  bookingUrl?: string;
+  navLinks?: MarketlyLink[];
+}
+
+const {
+  practiceName = 'Lauren Becker DDS, PC',
+  phone = '(929) 284-3944',
+  logoUrl = '/images/logo.svg',
+  bookingUrl = 'https://doctorlaurenbecker.com/p/dentist-New-York-NY-Book-An-Appointment-p57243.asp',
+  navLinks = [
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about/' },
+    { label: 'Services', href: '/services/' },
+    { label: 'Team', href: '/team/lauren-becker/' },
+    { label: 'Reviews', href: '/reviews/' },
+    { label: 'Specials', href: '/specials/' },
+    { label: 'Contact', href: '/contact/' },
+  ],
+} = Astro.props;
+
+const normalizedNavLinks = navLinks.some((link) => link.href === '/blog/' || link.href === '/blog')
+  ? navLinks
+  : [...navLinks, { label: 'Blog', href: '/blog/' }];
+
+const currentPath = Astro.url.pathname;
+const phoneHref = phone ? `tel:${phone.replace(/[^+\d]/g, '')}` : undefined;
+---
+
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <a href="/" class="flex items-center gap-3 shrink-0">
+        <img src={logoUrl} alt={practiceName} class="h-10 w-auto" />
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        {normalizedNavLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'px-3 py-2 text-sm font-medium rounded-md transition-colors duration-200',
+              currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+                ? 'text-primary-600 bg-primary-50'
+                : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-4">
+        {phone && phoneHref && (
+          <a href={phoneHref} class="flex items-center gap-2 text-slate-600 hover:text-primary-600 transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            <span class="text-sm font-medium">{phone}</span>
+          </a>
+        )}
+        {bookingUrl && (
+          <a href={bookingUrl} target="_blank" rel="noopener" class="btn-primary text-sm !py-2.5 !px-5">
+            Book Online
+          </a>
+        )}
+      </div>
+
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-md text-slate-600 hover:text-primary-600 hover:bg-slate-50" aria-label="Open menu">
+        <svg class="w-6 h-6" id="menu-icon-open" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+        <svg class="w-6 h-6 hidden" id="menu-icon-close" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-100 bg-white">
+    <div class="px-4 py-4 space-y-1">
+      {normalizedNavLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'block px-4 py-3 rounded-lg text-base font-medium transition-colors',
+            currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+              ? 'text-primary-600 bg-primary-50'
+              : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <div class="pt-4 border-t border-slate-100 space-y-3">
+        {phone && phoneHref && (
+          <a href={phoneHref} class="flex items-center gap-2 px-4 py-2 text-slate-600">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            <span class="font-medium">{phone}</span>
+          </a>
+        )}
+        {bookingUrl && (
+          <a href={bookingUrl} target="_blank" rel="noopener" class="block text-center btn-primary">
+            Book Online
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+  });
+</script>
